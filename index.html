@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>မင်္ဂလာဖိတ်ကြားလွှာ</title>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="./logo.ico" type="image/x-icon">
+
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="./bootstrap-5.3.2-dist/css/bootstrap.min.css">
+
+    <!-- Burmese Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5f1e9;
+            color: #28231f;
+            font-family: 'Noto Serif Myanmar', serif;
+        }
+
+        /* Welcome Screen */
+
+        .welcome {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .welcome-card {
+            position: relative;
+            width: 100%;
+            max-width: 550px;
+            background: #fffdf9;
+            border: 1px solid #d6c9b8;
+            outline: 1px solid #d6c9b8;
+            outline-offset: 7px;
+            text-align: center;
+            padding: 65px 25px;
+        }
+
+        /* Floral Decoration */
+
+        .flower-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .flower-border img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Welcome Text */
+
+        .welcome-label {
+            color: #9b856d;
+            font-size: 12px;
+            letter-spacing: 4px;
+        }
+
+        .welcome-card h1 {
+            font-size: clamp(25px, 5vw, 38px);
+            margin: 25px 0;
+            line-height: 1.8;
+        }
+
+        .welcome-card p {
+            font-size: 14px;
+            line-height: 2.5;
+        }
+
+        .ornament {
+            color: #a58d72;
+            font-size: 30px;
+            margin: 15px 0;
+        }
+
+        .open-btn {
+            background: #29231e;
+            color: white;
+            border: none;
+            padding: 13px 35px;
+            margin-top: 25px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .open-btn:hover {
+            background: #806e5c;
+        }
+
+        /* Invitation */
+
+        #invitation {
+            display: none;
+            padding: 55px 15px;
+        }
+
+        .invitation-card {
+            position: relative;
+            max-width: 780px;
+            margin: auto;
+            background: #fffdf9;
+            border: 1px solid #d6c9b8;
+            outline: 1px solid #d6c9b8;
+            outline-offset: 7px;
+            padding: clamp(25px, 6vw, 75px);
+            text-align: center;
+        }
+
+        .top-label {
+            color: #9b856d;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .main-title {
+            font-size: clamp(26px, 5vw, 40px);
+            font-weight: 600;
+            line-height: 1.8;
+        }
+
+        .intro {
+            font-size: 14px;
+            line-height: 2.8;
+            margin: 25px auto;
+            max-width: 650px;
+        }
+
+        .divider {
+            width: 90px;
+            height: 1px;
+            background: #c8b8a5;
+            margin: 40px auto;
+        }
+
+        /* Bride and Groom */
+
+        .person-section {
+            margin: 40px 0;
+        }
+
+        .person-section h2 {
+            font-size: 23px;
+            font-weight: 600;
+            margin: 15px 0;
+        }
+
+        .person-section p {
+            font-size: 14px;
+            line-height: 2.5;
+        }
+
+        .heart {
+            color: #a58d72;
+            font-size: 27px;
+            margin: 20px 0;
+        }
+
+        /* Family Message */
+
+        .family-message {
+            font-size: 14px;
+            line-height: 2.8;
+            margin: 35px auto;
+            max-width: 650px;
+        }
+
+        /* Wedding Details */
+
+        .details-section {
+            background: #f6f1e9;
+            padding: 40px 20px;
+            margin-top: 45px;
+        }
+
+        .detail-item {
+            margin: 30px 0;
+        }
+
+        .detail-item h3 {
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .detail-item p {
+            font-size: 14px;
+            line-height: 2.5;
+        }
+
+        /* Footer */
+
+        .footer {
+            margin-top: 45px;
+            color: #8d7965;
+            font-size: 13px;
+            line-height: 2.5;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 576px) {
+
+            #invitation {
+                padding: 25px 12px;
+            }
+
+            .invitation-card {
+                padding: 35px 20px;
+            }
+
+            .intro,
+            .family-message,
+            .person-section p {
+                font-size: 13px;
+            }
+
+            .person-section h2 {
+                font-size: 20px;
+            }
+
+            .details-section {
+                padding: 30px 12px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- WELCOME SCREEN -->
+
+    <section class="welcome" id="welcome">
+
+        <div class="welcome-card">
+
+            <div class="flower-border">
+                <img src="./IMG_2549.JPG" alt="">
+            </div>
+
+            <p class="welcome-label">WEDDING INVITATION</p>
+
+            <div class="ornament">❧ ♡ ❧</div>
+
+            <h1>မင်္ဂလာဖိတ်ကြားလွှာ</h1>
+
+            <p>
+                ချစ်ခင်လေးစားရပါသော
+                မိဘဆွေမျိုးများနှင့် မိတ်ဆွေများအား
+            </p>
+
+            <p>
+                မင်္ဂလာအခမ်းအနားသို့
+                ကြွရောက်ချီးမြှင့်ပါရန်
+                လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။
+            </p>
+
+            <button class="open-btn" onclick="openInvitation()">
+                ဖိတ်စာဖွင့်ရန် ♡
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN INVITATION -->
+
+    <main id="invitation">
+
+        <div class="invitation-card">
+
+            <div class="flower-border">
+                <img src="./IMG_2549.JPG" alt="">
+            </div>
+
+            <p class="top-label">WEDDING INVITATION</p>
+
+            <h1 class="main-title">မင်္ဂလာဖိတ်ကြားလွှာ</h1>
+
+            <div class="ornament">❧ ♡ ❧</div>
+
+
+            <!-- GROOM -->
+
+            <div class="person-section">
+
+                <p>
+                    တနင်္သာရီတိုင်းဒေသကြီး၊ မြိတ်ခရိုင်၊ မြိတ်မြို့၊ အထက်ကန်ဖျားရပ်၊ လမင်းလမ်းသွယ်၊ အမှတ်(၃၄)နေ <br>
+                    (ဦးမြင့်တင်) + ဒေါ်သန်းရွှေ တို့၏မြေး <br>
+                    (ဦးတင်သန်း) + ဒေါ်အေးအေးမော် တို့၏ သမီး <br>
+                    ဦးမြင့်နိုင်း + (ဒေါ်အုန်းမြင့်)၊ ဦးသက်ခိုင်ဦး + ဒေါ်တင်ထွေး၊ ဦးအေးကို + ဒေါ်ယုယုမော် တို့၏တူမ <br>
+                    ကိုရဲသီဟ ၏ညီမ၊ မဝါဝါသော်၊ မောင်ကောင်းမင်းခန့် တို့၏အစ်ကို
+                </p>
+
+                <p>သတို့သား</p>
+
+                <h2>မောင်ဟိန်းထက်ဇော် [ခ] ကိုစိုင်း</h2>
+
+                <p>B.A (Geography)</p>
+
+            </div>
+
+
+            <div class="heart">♡</div>
+
+
+            <!-- BRIDE -->
+
+            <div class="person-section">
+
+                <p>
+                    တနင်္သာရီတိုင်းဒေသကြီး၊ မြိတ်ခရိုင်၊ မြိတ်မြို့၊ အထက်ကန်ဖျားရပ်၊ လမင်းလမ်းသွယ်၊ အမှတ်(၃၄)နေ <br>
+                    (ဦးမြင့်တင်) + ဒေါ်သန်းရွှေ တို့၏မြေး <br>
+                    (ဦးတင်သန်း) + ဒေါ်အေးအေးမော် တို့၏ သမီး <br>
+                    ဦးမြင့်နိုင်း + (ဒေါ်အုန်းမြင့်)၊ ဦးသက်ခိုင်ဦး + ဒေါ်တင်ထွေး၊ ဦးအေးကို + ဒေါ်ယုယုမော် တို့၏တူမ <br>
+                    ကိုရဲသီဟ ၏ညီမ၊ မဝါဝါသော်၊ မောင်ကောင်းမင်းခန့် တို့၏အစ်ကို
+                </p>
+
+                <p>သတို့သမီး</p>
+
+                <h2>မဆုဆုလင်း</h2>
+
+                <p>(Fashion Designer)</p>
+
+            </div>
+
+
+            <div class="divider"></div>
+
+
+            <!-- FAMILY MESSAGE -->
+
+            <p class="family-message">
+                တို့ကို <br>
+                မိဘတို့မှ မွန်မြတ်သောကျင့်ဝတ်ငါးအင်နှင့် အညီ "ထိမ်းမြားမင်္ဂလာ" အဆောင်နှင်းမည်ဖြစ်ပါ၍ အောက်ပါအစီအစဉ်အတိုင်း "မင်္ဂလာပွဲ" သို့ကြွရောက်ချီးမြှင့်ကြပါရန် နှစ်လက်သောမိဘများနှင့် ကျွန်တော် ကျွန်မ မင်္ဂလာမောင်နှံနှစ်ဦးတို့မှ ခင်မင်ရင်းနှီးစွာဖြင့် ဖိတ်ကြားအပ်သည်။
+            </p>
+
+
+            <!-- WEDDING DETAILS -->
+
+            <div class="details-section">
+
+                <div class="detail-item">
+
+                    <div class="heart">♡</div>
+
+                    <h3>မင်္ဂလာရက်</h3>
+
+                    <p>
+                        ၁၃၈၈ခုနှစ်၊ ပြာသိုလဆန်း(၁၀)ရက်၊ ၁၇-၁-၂၀၂၇ (တနင်္ဂနွေနေ့)
+                    </p>
+
+                </div>
+
+
+                <div class="divider"></div>
+
+
+                <div class="detail-item">
+
+                    <div class="heart">♡</div>
+
+                    <h3>မင်္ဂလာအချိန်</h3>
+
+                    <p>
+                        ညနေ(၈:၀၀) နာရီအထိ
+                    </p>
+
+                </div>
+
+
+                <div class="divider"></div>
+
+
+                <div class="detail-item">
+
+                    <div class="heart">♡</div>
+
+                    <h3>မင်္ဂလာနေရာ</h3>
+
+                    <p>
+                        "မြစည်းစိမ်မင်္ဂလာခန်းမ"<br>
+                        ကမ်းနားလမ်း၊ တလိုင်းစုရပ်၊ မြိတ်မြို့
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="footer">
+
+                <div class="ornament">❧ ♡ ❧</div>
+
+                <p>မေတ္တာဖြင့် ဖိတ်ကြားအပ်ပါသည်။</p>
+
+                <p>With love, the families.</p>
+
+                <p class="fw-bold fs-3">
+                    Ngu Wah Invitation
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function openInvitation() {
+
+            document.getElementById("welcome").style.display = "none";
+
+            document.getElementById("invitation").style.display = "block";
+
+            window.scrollTo(0, 0);
+
+        }
+
+    </script>
+
+</body>
+</html>
